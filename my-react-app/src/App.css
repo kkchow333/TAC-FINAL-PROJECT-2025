@@ -1,0 +1,402 @@
+@font-face {
+  font-family: 'ABCDailySlab';
+  src: url('./Fonts/ABCDailySlab-Regular-Trial.otf') format('opentype');
+}
+
+body {
+  font-family: 'ABCDailySlab', sans-serif;
+  background-color: #f8f5f0;
+  margin: 0;
+  color: #787676;
+  padding: 0;
+}
+
+.App {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.customize {
+  flex-direction: column;
+  padding: 32px 32px 48px;
+  box-sizing: border-box;
+  gap: 32px;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Increase postcard size and make them overflow off-screen */
+.postcard {
+  width: 300px; /* +25% */
+  border-radius: 15px;
+  user-select: none;
+  transform: rotate(-4deg);
+}
+
+/* Adjust title to be three lines and indented */
+.content h1 {
+  font-family: 'ABCDailySlab', sans-serif;
+  font-weight: 200; /* match button weight */
+  line-height: 1.1;
+  font-size: 30px;
+  max-width: 500px;
+  color: #787676;
+  margin: 0 auto;
+}
+
+.content {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background-color: #fff;
+  outline: 1px solid #eee4de;
+  color: #787676;
+  font-family: 'ABCDailySlab', sans-serif; /* Apply font to button */
+  font-weight: 400;
+  margin-top: 0;
+}
+
+.home-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  align-items: center;
+}
+
+.home-btn {
+  font-size: 16px; /* Ensure same size */
+  padding: 10px 20px;
+  background-color: #fff;
+  outline: 1px solid #eee4de;
+  border: none;
+  font-family: 'ABCDailySlab', sans-serif;
+  color: #787676;
+  cursor: pointer;
+  width: 200px; /* Uniform width */
+}
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+}
+
+.top-bar h2 {
+  margin: 0;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #787676;
+  padding: 8px 12px;
+  outline: none; /* remove stroke */
+}
+
+.preview-area {
+  width: 100%;
+  min-height: 70vh;
+  display: grid;
+  grid-template-columns: 60px auto 60px;
+  align-items: center;
+  justify-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.postcard-frame {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;
+}
+
+.preview-stack {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 480px;
+  max-width: 80vw;
+  aspect-ratio: 726 / 521;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.frame-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: currentColor;
+}
+
+.frame-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.photo-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78%;
+  max-width: 420px;
+  aspect-ratio: 4 / 2.6;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.preview-stack.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-face.front {
+  position: relative;
+}
+
+.card-face.back {
+  transform: rotateY(180deg);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* New postcard back layout */
+.postcard-back-content {
+  position: absolute;
+  inset: 12% 10%; /* padding inside scalloped frame */
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 80%;
+  height: 76%;
+}
+
+.back-stamp {
+  justify-self: end;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  border: 2px solid #d6cfc9;
+  display: grid;
+  place-items: center;
+  color: #8c8682;
+  font-size: 18px;
+}
+
+.back-writing {
+  position: relative;
+  margin-top: 11px;
+  overflow: hidden;
+}
+
+.back-lines {
+  position: absolute;
+  top: 18%;
+  bottom: 15%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.back-lines span {
+  height: 1px;
+  background: #d6cfc9;
+  border-radius: 2px;
+  display: block;
+}
+
+.back-text {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  resize: none;
+  outline: none;
+  background: transparent;
+  font-family: 'ABCDailySlab', sans-serif;
+  font-size: 18px;
+  color: #8c8682;
+  line-height: 2.35;
+  padding: 0.rem 0 0 0;
+  overflow: hidden;
+}
+
+.toolbar {
+  width: 100%;
+  background: #fdfaf6;
+  border-radius: 28px 28px 0 0;
+  padding: 18px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.06);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.toolbar.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+/* Address Inputs */
+.address-inputs {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: -24px; /* Pull up closer to card if needed, or adjust */
+  z-index: 10;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.input-group label {
+  font-family: 'ABCDailySlab', sans-serif;
+  font-size: 16px;
+  color: #8c8682;
+  margin-left: 2px;
+}
+
+.input-group input {
+  font-family: 'ABCDailySlab', sans-serif;
+  font-size: 16px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  border: 1px solid #d6cfc9;
+  outline: none;
+  color: #787676;
+}
+
+.input-group input:focus {
+  border-color: #b0aca7;
+}
+
+.tab {
+  background: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-family: 'ABCDailySlab', sans-serif;
+  font-size: 16px;
+  color: #787676;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.tab.active {
+  outline: 1px solid #eee4de;
+}
+
+.color-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.color-palette {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 9px 10px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  z-index: 3;
+}
+
+.swatch {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  border: 2px solid #e9e6e3;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1024px) {
+  .postcard {
+    width: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .postcard {
+    width: 190px;
+  }
+  .content {
+    text-align: center;
+    padding: 20px;
+  }
+  .preview-stack {
+     max-width: 90vw;
+  }
+}
