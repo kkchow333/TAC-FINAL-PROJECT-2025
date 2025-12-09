@@ -1,3 +1,7 @@
+Half a sleep when i did this: https://drive.google.com/file/d/1m_PDXSykgkagJTD3cyZlZ7g0CGf9bxIu/view?usp=sharing
+<img width="978" height="528" alt="Screenshot 2025-12-08 at 1 55 35 AM" src="https://github.com/user-attachments/assets/9842db3e-e2cd-4554-8747-7bbe7b86e828" />
+
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
